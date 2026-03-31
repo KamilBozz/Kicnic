@@ -9,7 +9,7 @@ db.vote_init_random(5);     // you COULD change this, but you could also leave i
 
 const app = express();
 
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 app.use(express.static("static"))
 app.set('view engine', 'ejs')
 app.use(cookieSession({ name: 'session', keys: [process.env.SESSION_KEY] }))
